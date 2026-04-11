@@ -9,6 +9,8 @@ class Assurance extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['libelle','montant','bonus','type_id'];
+
     function type(){
         return $this->belongsTo('App\Models\Type');
     }

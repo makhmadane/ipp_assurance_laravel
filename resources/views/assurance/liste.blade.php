@@ -2,6 +2,15 @@
 @section('content')
        <a class="btn btn-success" href="{{route('createAssurance')}}">Add</a>
        <br>
+
+       @if(session('success'))
+           <div class="alert alert-success">{{session('success')}}</div>
+       @endif
+
+       @if(session('delete'))
+           <div class="alert alert-danger">{{session('delete')}}</div>
+       @endif
+
        <table class="table table-striped">
            <tr>
                <td>ID</td>
@@ -31,5 +40,6 @@
                </tr>
            @endforeach
        </table>
+        {{$assurances->links()}}
 @endsection
 
