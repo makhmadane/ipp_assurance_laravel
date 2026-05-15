@@ -25,8 +25,14 @@ class AssuranceController extends Controller
             'libelle' => 'required|unique:assurances|max:10',
             'montant' => 'required',
             'bonus' => 'required',
-            'type_id' => 'required'
+            'type_id' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+        if($request->hasFile('image')){
+            $path =  $request->file('image')->store('images','public');
+        }
+        $validated['image'] = $path;
 
         Assurance::create($validated);
 

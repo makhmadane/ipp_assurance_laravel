@@ -3,10 +3,12 @@
 @section('content')
 
 
-<form action="{{route( $assurance->exists  ? 'updateAssurance' : 'storeAssurance')}}" method="post">
+<form action="{{route( $assurance->exists  ? 'updateAssurance' : 'storeAssurance')}}" method="post" enctype="multipart/form-data">
             @csrf
             @method($assurance->exists ? 'put' : 'post')
             <input type="text" name="id" id=""  value="{{$assurance->id}}" hidden=>
+            <label for="image">Image:</label>
+            <input type="file" name="image" id="image" class="form-control">
             <label>Libelle</label>
             <input type="text" name="libelle" id="" class="form-control @error('libelle') is-invalid @enderror"  value="{{$assurance->exists ? $assurance->libelle : old('libelle')}}">
             @error('libelle')
